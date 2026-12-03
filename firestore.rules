@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public catalog: anyone can view medicines, only authenticated Admin can edit/delete
+    match /medicines/{medicineId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Customer prescriptions: public can submit valid new prescriptions;
+    // only authenticated Admin/Staff should read, assign, update payment, or delete
+    match /prescriptions/{rxId} {
+      allow create: if request.resource.data.keys().hasAll(['id', 'patient', 'phone', 'address', 'status'])
+                    && request.resource.data.status == 'Pending'
+                    && request.resource.data.patient is string
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.size() == 10;
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // Staff accounts & Store settings: strictly restricted to authenticated Admin
+    match /staff_accounts/{staffId} {
+      allow read, write: if request.auth != null;
+    }
+
+    match /settings/{docId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { addPrescription, getStoreSettings } from '../utils/orderStaffStorage';
+import { IconMapPin, IconPill } from '../components/Icons';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -11,6 +13,7 @@ export default function Contact() {
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
   const [copiedText, setCopiedText] = useState('');
 
@@ -19,13 +22,74 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) {
-      alert('Kripya apna naam aur phone number darj karein.');
+    if (isSubmitting) return;
+
+    const rawDigits = String(formData.phone || '').replace(/\D/g, '');
+    const cleanPhone =
+      rawDigits.length === 12 && rawDigits.startsWith('91')
+        ? rawDigits.slice(2)
+        : rawDigits.length === 11 && rawDigits.startsWith('0')
+        ? rawDigits.slice(1)
+        : rawDigits;
+
+    if (!formData.name.trim() || !/^[0-9]{10}$/.test(cleanPhone)) {
+      alert('Kripya apna naam aur 10-digit mobile number darj karein.');
       return;
     }
+
+    setIsSubmitting(true);
+    const refId = `HB-QRY-${Math.floor(10000 + Math.random() * 90000)}`;
+    const today = new Date().toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+
+    const newQuery = {
+      id: refId,
+      patient: formData.name.trim(),
+      phone: cleanPhone,
+      address: formData.email.trim()
+        ? `Contact Form (${formData.email.trim()})`
+        : 'Contact Form Query',
+      date: today,
+      status: 'Pending',
+      medicines: `[${formData.subject}] ${formData.message.trim() || 'General Inquiry'}`,
+      amount: 0,
+      assignedStaffId: '',
+      assignedStaffName: '',
+      paymentStatus: 'Unpaid',
+      deliveryStep: 'pending',
+    };
+
+    try {
+      await addPrescription(newQuery);
+    } catch (err) {
+      console.error('Error saving contact query to Firebase:', err);
+    }
+
+    setIsSubmitting(false);
     setIsSubmitted(true);
+
+    const helplineDigits = String(getStoreSettings()?.helpline || '919455309600').replace(/\D/g, '');
+    const waNumber = helplineDigits.length === 10 ? `91${helplineDigits}` : helplineDigits || '919455309600';
+    const waText = [
+      `Name: ${newQuery.patient}`,
+      `Mobile Number: ${newQuery.phone}`,
+      `Subject: ${formData.subject}`,
+      `Message: ${formData.message.trim() || 'Inquiry'}`,
+      'Wait some time, Admin connect you shortly.',
+    ].join('\n');
+    const whatsappUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
+
+    if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+      window.location.href = whatsappUrl;
+    } else {
+      const waWin = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      if (!waWin) window.location.assign(whatsappUrl);
+    }
   };
 
   const handleCopy = (text, type) => {
@@ -48,8 +112,8 @@ export default function Contact() {
       a: 'Aap hamari website ke "Upload Prescription" section se parcha upload kar sakte hain, ya seedhe hamare WhatsApp number par photo bhej sakte hain. Hamare pharmacist turant check karenge.',
     },
     {
-      q: 'Bachat 25% offer ka labh kaise lein?',
-      a: 'Har medicine order par aapko guaranteed Bachat 25% ka benefit milta hai. Parche ki jaanch ke baad discounted bill provide kiya jata hai.',
+      q: 'Bachat Up to 80% offer ka labh kaise lein?',
+      a: 'Har medicine order par aapko Bachat Up to 80% ka benefit milta hai. Parche ki jaanch ke baad discounted bill provide kiya jata hai.',
     },
     {
       q: 'Kya yahan sabhi dawaiyan 100% genuine milti hain?',
@@ -71,7 +135,10 @@ export default function Contact() {
 
         <div className="max-w-[1200px] mx-auto text-center relative z-10 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 font-extrabold text-xs tracking-wider uppercase">
-            <span>📍 Basti, Uttar Pradesh</span>
+            <span className="inline-flex items-center gap-1">
+              <IconMapPin className="w-3.5 h-3.5" />
+              <span>Basti, Uttar Pradesh</span>
+            </span>
             <span>•</span>
             <span>24x7 Support</span>
           </div>
@@ -133,14 +200,14 @@ export default function Contact() {
               </div>
               <h3 className="text-base font-black text-slate-900">Hamara Pata (Address)</h3>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                Healthbuddy Ayushman Medicals<br />
-                Near District Hospital, Civil Lines,<br />
-                Basti, Uttar Pradesh — 272001
+                <strong>M/s Healthbuddy Ayushman Medicals</strong><br />
+                Near Hanumangadhi, Jalkal Compound,<br />
+                Gandhi Nagar, Basti, Uttar Pradesh — 272001
               </p>
             </div>
             <div className="pt-3 border-t border-slate-100 mt-3">
               <a
-                href="https://maps.google.com/?q=Basti+Uttar+Pradesh"
+                href="https://maps.app.goo.gl/vUvskKbaWEZyKX8bA?g_st=aw"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0356c5] hover:underline"
@@ -219,16 +286,15 @@ export default function Contact() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h3 className="text-base font-black text-slate-900">Dukan Ka Samay</h3>
+              <h3 className="text-base font-black text-slate-900">Timing</h3>
               <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                <strong>Somwar - Ravivar:</strong><br />
-                Subah 8:00 AM se Raat 10:00 PM<br />
-                <span className="text-emerald-700 font-bold">Saaton din khula hai</span>
+                Timing - 10:30 morning to 9:30 evening<br />
+                <span className="text-red-600 font-bold">Sunday closed</span>
               </p>
             </div>
             <div className="pt-3 border-t border-slate-100 mt-3">
               <span className="text-xs font-bold text-amber-600">
-                Bachat 25% Har Order Par
+                Bachat Up to 80% Har Order Par
               </span>
             </div>
           </div>
@@ -313,7 +379,7 @@ export default function Contact() {
                     <option value="Medicine Inquiry">Medicine Inquiry (दवा की जानकारी)</option>
                     <option value="Prescription Order">Prescription Order (पर्चा आर्डर)</option>
                     <option value="Home Delivery Request">Home Delivery Request (होम डिलीवरी)</option>
-                    <option value="Bachat 25% Offer Query">Bachat 25% Offer Query</option>
+                    <option value="Bachat Up to 80% Offer Query">Bachat Up to 80% Offer Query</option>
                     <option value="Other Feedback">Other Feedback / Other Inquiry</option>
                   </select>
                 </div>
@@ -334,13 +400,13 @@ export default function Contact() {
               </div>
 
               <div className="p-3 bg-amber-50 rounded-xl border border-amber-200/60 flex items-start gap-2.5 text-xs text-amber-900">
-                <span className="text-base">💊</span>
+                <IconPill className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <span>
                   <strong>Tip:</strong> Agar aapke paas doctor ka parcha hai, toh aap direct{' '}
                   <Link to="/upload-prescription" className="text-[#0356c5] font-bold underline">
                     Upload Prescription page
                   </Link>{' '}
-                  par jakar photo upload kar sakte hain jahan aapko turant Bachat 25% milega!
+                  par jakar photo upload kar sakte hain jahan aapko turant Bachat Up to 80% milega!
                 </span>
               </div>
 
@@ -365,29 +431,46 @@ export default function Contact() {
                   <h3 className="text-lg font-black text-slate-900">Store Location</h3>
                   <p className="text-xs text-slate-500">Basti, Uttar Pradesh</p>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-red-100 text-red-600 text-[11px] font-bold">
-                  📍 Verified Store
+                <span className="px-2.5 py-1 rounded-full bg-red-100 text-red-600 text-[11px] font-bold inline-flex items-center gap-1">
+                  <IconMapPin className="w-3.5 h-3.5" />
+                  <span>Verified Store</span>
                 </span>
               </div>
 
               {/* Styled Interactive/Embed Map Card */}
               <div className="relative w-full h-64 rounded-2xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100">
                 <iframe
-                  title="Healthbuddy Basti Location"
-                  src="https://maps.google.com/maps?q=Basti,+Uttar+Pradesh&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                  title="Healthbuddy Basti Live Location"
+                  src="https://maps.google.com/maps?q=QPVM%2BQP7+Health+Buddy+Ayushman+Medicals,+Hanuman+gadi,+Gandhi+Nagar,+Basti,+Uttar+Pradesh+272001&t=&z=17&ie=UTF8&iwloc=&output=embed"
                   className="w-full h-full border-0"
                   loading="lazy"
+                  allowFullScreen
                 ></iframe>
               </div>
+
+              <a
+                href="https://maps.app.goo.gl/vUvskKbaWEZyKX8bA?g_st=aw"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0356c5] border border-blue-200 text-xs font-black transition"
+              >
+                <IconMapPin className="w-4 h-4" />
+                <span>Open Live Location in Google Maps</span>
+                <span>↗</span>
+              </a>
 
               <div className="space-y-2 text-xs text-slate-600">
                 <div className="flex items-start gap-2">
                   <span className="font-bold text-slate-900 shrink-0">Landmark:</span>
-                  <span>Near District Hospital, Civil Lines, Basti</span>
+                  <span>Near Hanumangadhi, Jalkal Compound, Gandhi Nagar, Basti</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="font-bold text-slate-900 shrink-0">Parking:</span>
-                  <span>Two-wheeler & Four-wheeler parking available</span>
+                  <span className="font-bold text-slate-900 shrink-0">DL No.:</span>
+                  <span className="font-mono text-[11px]">RLF20UP2025006043, RLF21UP2025005997</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="font-bold text-slate-900 shrink-0">GSTIN:</span>
+                  <span className="font-mono text-[11px]">09DEFPB6606R4ZY</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <span className="font-bold text-slate-900 shrink-0">Delivery:</span>

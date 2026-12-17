@@ -5,7 +5,6 @@ import UploadPrescription from './UploadPrescription';
 
 export default function Home() {
   const [isCopied, setIsCopied] = useState(false);
-  const [showOfferModal, setShowOfferModal] = useState(false);
 
   const handleShare = (e) => {
     e.stopPropagation();
@@ -33,9 +32,9 @@ export default function Home() {
 
             {/* RIGHT SIDE TEXT & ACTIONS (EXACTLY AS IN USER'S REFERENCE) */}
             <div className="absolute inset-y-0 right-0 w-[44%] sm:w-[42%] flex flex-col items-center justify-center text-center px-1 sm:px-4 md:px-6 z-20 pointer-events-auto">
-              {/* Heading: Bachat 25% */}
-              <h1 className="text-white font-extrabold text-[clamp(11px,2.8vw,48px)] tracking-tight leading-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)] whitespace-nowrap">
-                Bachat <span className="text-[#FFD200] font-black">25%</span>
+              {/* Heading: Bachat Up to 80% */}
+              <h1 className="text-white font-extrabold text-[clamp(10px,2.3vw,42px)] tracking-tight leading-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.35)] whitespace-nowrap">
+                Bachat <span className="text-[#FFD200] font-black">Up to 80%</span>
               </h1>
 
               {/* Subheading: Medicine Order */}
@@ -52,8 +51,8 @@ export default function Home() {
 
               {/* Action Button: Shop Now → */}
               <div className="mt-[3.5%]">
-                <button
-                  onClick={() => setShowOfferModal(true)}
+                <Link
+                  to="/medicines"
                   className="group/btn relative inline-flex items-center justify-center gap-1 sm:gap-2 px-3 sm:px-5 md:px-7 py-1 sm:py-1.5 md:py-2.5 rounded-full bg-gradient-to-b from-[#FFD200] to-[#FFAE00] hover:from-[#FFE033] hover:to-[#FFB814] active:scale-95 text-slate-950 font-black text-[clamp(8px,1.3vw,20px)] tracking-tight shadow-2xl transition-all duration-200 cursor-pointer border border-amber-200/50 whitespace-nowrap"
                 >
                   <span>Shop Now</span>
@@ -62,7 +61,7 @@ export default function Home() {
                   </span>
                   {/* Subtle pulsing glow */}
                   <span className="absolute -inset-1 rounded-full bg-amber-400/30 animate-pulse pointer-events-none -z-10"></span>
-                </button>
+                </Link>
               </div>
             </div>
 
@@ -141,7 +140,7 @@ export default function Home() {
             </div>
             <div>
               <h3 className="text-sm font-bold text-slate-900">Expert Pharmacists</h3>
-              <p className="text-xs text-slate-500">Free prescription verification</p>
+              <p className="text-xs text-slate-500">Free doctor&apos;s prescription verification</p>
             </div>
           </div>
         </section>
@@ -151,58 +150,6 @@ export default function Home() {
           <UploadPrescription embedded={true} />
         </section>
       </main>
-
-      {/* Offer Modal */}
-      {showOfferModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 relative animate-in fade-in zoom-in duration-200">
-            <button
-              onClick={() => setShowOfferModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1 rounded-full cursor-pointer"
-            >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-
-            <div className="text-center">
-              <div className="w-14 h-14 rounded-full bg-amber-100 text-amber-600 mx-auto flex items-center justify-center mb-3">
-                <span className="text-2xl font-bold">25%</span>
-              </div>
-              <h3 className="text-xl font-bold text-slate-900">Bachat 25% Medicine Order</h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Congratulations! Your special discount coupon for Healthbuddy Ayushman Medicals is active.
-              </p>
-
-              <div className="mt-4 p-3 bg-blue-50 border-2 border-dashed border-blue-300 rounded-xl flex items-center justify-between">
-                <div>
-                  <div className="text-[10px] text-blue-600 uppercase font-bold">Promo Code</div>
-                  <div className="font-mono text-lg font-extrabold text-blue-900">HEALTH25</div>
-                </div>
-                <button
-                  onClick={() => {
-                    navigator.clipboard.writeText('HEALTH25');
-                    setIsCopied(true);
-                    setTimeout(() => setIsCopied(false), 2000);
-                  }}
-                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg cursor-pointer transition"
-                >
-                  Copy Code
-                </button>
-              </div>
-
-              <div className="mt-5 flex gap-3">
-                <button
-                  onClick={() => setShowOfferModal(false)}
-                  className="flex-1 py-2.5 bg-[#FFD200] hover:bg-[#FFC700] text-slate-950 font-bold rounded-xl transition text-sm cursor-pointer"
-                >
-                  Apply & Shop Now
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

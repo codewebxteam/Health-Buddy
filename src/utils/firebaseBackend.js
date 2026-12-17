@@ -117,12 +117,44 @@ export async function fetchCollectionOnce(collectionName) {
  */
 export async function upsertCollectionItem(collectionName, docId, item) {
   if (!isFirebaseConfigured || !db || !docId) return;
+  const payload = cleanDoc(item);
   try {
-    await setDoc(doc(db, collectionName, String(docId)), cleanDoc(item), { merge: true });
+    await setDoc(doc(db, collectionName, String(docId)), payload, { merge: true });
     setStatus('connected', 'Firebase Firestore synced');
   } catch (err) {
+    // Retry without embedded large DataURL if Firestore 1MB doc limit was hit
+    const hasInlineDataUrl =
+      (typeof payload.fileUrl === 'string' && payload.fileUrl.startsWith('data:')) ||
+      (Array.isArray(payload.files) &&
+        payload.files.some((f) => typeof f?.url === 'string' && f.url.startsWith('data:')));
+
+    if (hasInlineDataUrl) {
+      try {
+        const compactPayload = {
+          ...payload,
+          fileUrl:
+            typeof payload.fileUrl === 'string' && payload.fileUrl.startsWith('data:')
+              ? ''
+              : payload.fileUrl || '',
+          ...(Array.isArray(payload.files)
+            ? {
+                files: payload.files.map((f) => ({
+                  ...f,
+                  url: typeof f?.url === 'string' && f.url.startsWith('data:') ? '' : f?.url || '',
+                })),
+              }
+            : {}),
+        };
+        await setDoc(doc(db, collectionName, String(docId)), compactPayload, { merge: true });
+        setStatus('connected', 'Firebase Firestore synced');
+        return;
+      } catch (retryErr) {
+        console.error(`[Firebase] Compact retry failed for ${collectionName}/${docId}:`, retryErr);
+      }
+    }
     console.error(`[Firebase] Failed to upsert ${collectionName}/${docId}:`, err);
     setStatus('error', err?.message || 'Firestore write failed (check Firestore Rules)');
+    throw err;
   }
 }
 
@@ -237,7 +269,11 @@ export function startProtectedPanelSync(role = 'staff') {
         setStatus('connected', 'Firebase Live');
         const list = [];
         snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
-        list.sort((a, b) => String(b.createdAtMs || b.id).localeCompare(String(a.createdAtMs || a.id)));
+        list.sort(
+          (a, b) =>
+            Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0) ||
+            String(b.id).localeCompare(String(a.id))
+        );
         memoryStore.prescriptions = list;
         window.dispatchEvent(new Event('prescriptions_updated'));
       },

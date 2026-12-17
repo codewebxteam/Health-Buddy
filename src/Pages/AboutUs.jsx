@@ -27,7 +27,7 @@ export default function AboutUs() {
       id: 2,
       image: hospital2,
       title: 'Healthbuddy Ayushman Medicals',
-      tag: '24x7 Retail Pharmacy & Care Center',
+      tag: 'Retail Pharmacy · 10:30 AM – 9:30 PM (Sunday Closed)',
     },
   ];
 
@@ -124,8 +124,8 @@ export default function AboutUs() {
       color: 'bg-emerald-50 text-emerald-600 border-emerald-200',
     },
     {
-      title: 'Bachat 25%',
-      desc: 'Har medicine order par guaranteed bachat 25%.',
+      title: 'Bachat Up to 80%',
+      desc: 'Har medicine order par bachat up to 80%.',
       icon: (
         <svg className="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
@@ -287,7 +287,7 @@ export default function AboutUs() {
                   <div className="text-[10px] text-slate-500 font-bold mt-0.5">Genuine Medicines</div>
                 </div>
                 <div className="bg-white p-2.5 rounded-xl border border-amber-100 shadow-2xs">
-                  <div className="text-base sm:text-lg font-black text-amber-500">Bachat 25%</div>
+                  <div className="text-sm sm:text-base font-black text-amber-500">Bachat Up to 80%</div>
                   <div className="text-[10px] text-slate-500 font-bold mt-0.5">Har Order Par</div>
                 </div>
                 <div className="bg-white p-2.5 rounded-xl border border-emerald-100 shadow-2xs">
@@ -297,6 +297,23 @@ export default function AboutUs() {
                 <div className="bg-white p-2.5 rounded-xl border border-purple-100 shadow-2xs">
                   <div className="text-base sm:text-lg font-black text-purple-600">24x7</div>
                   <div className="text-[10px] text-slate-500 font-bold mt-0.5">Support & Care</div>
+                </div>
+              </div>
+
+              {/* Verified Store Registration & Address */}
+              <div className="bg-blue-50/70 border border-blue-100 rounded-xl p-3 text-[11px] sm:text-xs text-slate-700 space-y-1">
+                <div>
+                  <strong className="text-slate-900">Store Address:</strong> Near Hanumangadhi, Jalkal Compound, Gandhi Nagar, Basti (UP)
+                </div>
+                <div className="flex flex-wrap gap-x-4 gap-y-1">
+                  <span>
+                    <strong className="text-slate-900">DL No.:</strong>{' '}
+                    <span className="font-mono">RLF20UP2025006043, RLF21UP2025005997</span>
+                  </span>
+                  <span>
+                    <strong className="text-slate-900">GSTIN:</strong>{' '}
+                    <span className="font-mono">09DEFPB6606R4ZY</span>
+                  </span>
                 </div>
               </div>
             </div>

@@ -50,6 +50,14 @@ function Layout() {
               </ProtectedAdminRoute>
             }
           />
+          <Route
+            path="/admin/*"
+            element={
+              <ProtectedAdminRoute>
+                <Navigate to="/admin/dashboard" replace />
+              </ProtectedAdminRoute>
+            }
+          />
 
           {/* Staff Routes (Protected) */}
           <Route path="/staff" element={<Navigate to="/staff/login" replace />} />
@@ -59,6 +67,14 @@ function Layout() {
             element={
               <ProtectedStaffRoute>
                 <StaffDashboard />
+              </ProtectedStaffRoute>
+            }
+          />
+          <Route
+            path="/staff/*"
+            element={
+              <ProtectedStaffRoute>
+                <Navigate to="/staff/dashboard" replace />
               </ProtectedStaffRoute>
             }
           />

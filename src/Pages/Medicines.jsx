@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getMedicines } from '../utils/medicineStorage';
+import { IconMapPin, IconPill, IconSearch } from '../components/Icons';
 
 export default function Medicines() {
   const [medicines, setMedicines] = useState([]);
@@ -34,9 +35,12 @@ export default function Medicines() {
         <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/10 text-amber-300 text-xs font-bold border border-white/20">
-              <span>📍 Basti Medicals</span>
+              <span className="inline-flex items-center gap-1">
+                <IconMapPin className="w-3.5 h-3.5" />
+                <span>Basti Medicals</span>
+              </span>
               <span>•</span>
-              <span>Bachat 25% Applicable</span>
+              <span>Bachat Up to 80% Applicable</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
               Medicines <span className="text-amber-400">(दवाइयां)</span>
@@ -109,7 +113,7 @@ export default function Medicines() {
                       }}
                     />
                   ) : (
-                    <span className="text-3xl">💊</span>
+                    <IconPill className="w-8 h-8 text-slate-400" />
                   )}
                 </div>
 
@@ -122,8 +126,8 @@ export default function Medicines() {
           </div>
         ) : (
           <div className="bg-white rounded-2xl p-10 text-center border border-slate-200 max-w-md mx-auto space-y-3">
-            <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mx-auto text-xl">
-              {searchQuery ? '🔍' : '💊'}
+            <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mx-auto">
+              {searchQuery ? <IconSearch className="w-5 h-5" /> : <IconPill className="w-5 h-5" />}
             </div>
             <h3 className="text-base font-bold text-slate-800">
               {searchQuery

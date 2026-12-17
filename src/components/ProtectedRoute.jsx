@@ -29,18 +29,30 @@ export function ProtectedAdminRoute({ children }) {
     let active = true;
     let stopProtectedSync = null;
 
-    verifyAdminSession().then((result) => {
-      if (!active) return;
-      if (result.authenticated) {
-        stopProtectedSync = startProtectedPanelSync('admin');
-        setStatus('allowed');
-      } else {
-        setStatus('denied');
-      }
-    });
+    const recheckSession = () => {
+      verifyAdminSession().then((result) => {
+        if (!active) return;
+        if (result.authenticated) {
+          if (!stopProtectedSync) {
+            stopProtectedSync = startProtectedPanelSync('admin');
+          }
+          setStatus('allowed');
+        } else {
+          if (stopProtectedSync) {
+            stopProtectedSync();
+            stopProtectedSync = null;
+          }
+          setStatus('denied');
+        }
+      });
+    };
+
+    recheckSession();
+    window.addEventListener('focus', recheckSession);
 
     return () => {
       active = false;
+      window.removeEventListener('focus', recheckSession);
       if (stopProtectedSync) stopProtectedSync();
     };
   }, [location.pathname]);
@@ -79,19 +91,16 @@ export function ProtectedStaffRoute({ children }) {
         const staffList = await fetchStaffListFromCloud();
         if (!active) return;
 
-        // When online & staff list fetched, confirm account still exists and is active
-        if (staffList.length > 0) {
-          const matched = staffList.find(
-            (s) =>
-              String(s.staffId || '')
-                .trim()
-                .toLowerCase() === session.staffId.trim().toLowerCase()
-          );
-          if (!matched || matched.active === false) {
-            clearStaffSession();
-            setStatus('denied');
-            return;
-          }
+        const matched = staffList.find(
+          (s) =>
+            String(s.staffId || '')
+              .trim()
+              .toLowerCase() === session.staffId.trim().toLowerCase()
+        );
+        if (!matched || matched.active === false) {
+          clearStaffSession();
+          setStatus('denied');
+          return;
         }
 
         stopProtectedSync = startProtectedPanelSync('staff');

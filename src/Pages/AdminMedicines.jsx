@@ -6,6 +6,7 @@ import {
   deleteMedicine,
 } from '../utils/medicineStorage';
 import { uploadImageToImageKit } from '../utils/imagekitUpload';
+import { IconPill } from '../components/Icons';
 
 export default function AdminMedicines() {
   const [medicines, setMedicines] = useState([]);
@@ -246,7 +247,7 @@ export default function AdminMedicines() {
                             }}
                           />
                         ) : (
-                          <span className="text-lg">💊</span>
+                          <IconPill className="w-5 h-5 text-slate-400" />
                         )}
                       </div>
                       <div className="min-w-0">

@@ -3,6 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth, isFirebaseConfigured } from '../../firebase/firebaseConfig';
 import { setAdminSession, verifyAdminSession } from '../../utils/orderStaffStorage';
+import {
+  IconAlertTriangle,
+  IconEye,
+  IconEyeOff,
+  IconLock,
+  IconMedicalShield,
+} from '../../components/Icons';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -88,8 +95,8 @@ export default function AdminLogin() {
         <div className="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-white/20 p-8 sm:p-10">
           {/* Logo Header */}
           <div className="text-center mb-8">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white text-3xl font-black mx-auto mb-4 shadow-lg shadow-blue-600/30">
-              ⚕
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white mx-auto mb-4 shadow-lg shadow-blue-600/30">
+              <IconMedicalShield className="w-8 h-8" />
             </div>
             <h1 className="text-2xl font-black text-slate-900 tracking-tight">
               HealthBuddy Admin
@@ -102,7 +109,7 @@ export default function AdminLogin() {
           {/* Error Alert */}
           {error && (
             <div className="mb-5 p-3.5 bg-red-50 border border-red-200 rounded-xl flex items-center gap-2.5 text-red-700 text-xs font-semibold">
-              <span className="text-base">⚠️</span>
+              <IconAlertTriangle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
@@ -139,9 +146,10 @@ export default function AdminLogin() {
                 <button
                   type="button"
                   onClick={() => setShowPass(!showPass)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm cursor-pointer"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  aria-label={showPass ? 'Hide password' : 'Show password'}
                 >
-                  {showPass ? '🙈' : '👁'}
+                  {showPass ? <IconEyeOff className="w-4 h-4" /> : <IconEye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
@@ -163,7 +171,10 @@ export default function AdminLogin() {
           </form>
 
           <div className="mt-6 pt-5 border-t border-slate-100 text-center">
-            <p className="text-xs text-slate-400">🔒 Secure Admin Access · HealthBuddy Ayushman Medicals</p>
+            <p className="text-xs text-slate-400 inline-flex items-center justify-center gap-1.5">
+              <IconLock className="w-3.5 h-3.5" />
+              <span>Secure Admin Access · HealthBuddy Ayushman Medicals</span>
+            </p>
           </div>
         </div>
       </div>

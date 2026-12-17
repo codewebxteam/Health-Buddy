@@ -29,7 +29,7 @@ export default function Footer() {
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed pr-2">
               <strong>Healthbuddy Ayushman Medicals</strong> Basti ka ek vishwasniya medical store hai. Yahan 100% genuine aur certified dawaiyan{' '}
-              <span className="text-amber-400 font-bold">Bachat 25%</span> ke sath milti hain. Experienced pharmacists dwara savdhani-purvak jaanch ke baad hi dawaiyan deliver ki jaati hain.
+              <span className="text-amber-400 font-bold">Bachat Up to 80%</span> ke sath milti hain. Experienced pharmacists dwara savdhani-purvak jaanch ke baad hi dawaiyan deliver ki jaati hain.
             </p>
 
             {/* Badges / Trust Markers */}
@@ -47,7 +47,7 @@ export default function Footer() {
                 Registered Pharmacists
               </span>
               <span className="px-2.5 py-1 rounded-lg bg-amber-900/30 text-amber-300 border border-amber-800/50 flex items-center gap-1.5">
-                ★ Flat Bachat 25%
+                ★ Bachat Up to 80%
               </span>
             </div>
           </div>
@@ -93,13 +93,13 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-slate-300 font-medium">
               <li className="flex items-center gap-1.5">
-                <span className="text-emerald-400">✓</span> Bachat 25% on Orders
+                <span className="text-emerald-400">✓</span> Bachat Up to 80% on Orders
               </li>
               <li className="flex items-center gap-1.5">
                 <span className="text-emerald-400">✓</span> Doorstep Fast Delivery
               </li>
               <li className="flex items-center gap-1.5">
-                <span className="text-emerald-400">✓</span> Free Parche Verification
+                <span className="text-emerald-400">✓</span> Free Doctor&apos;s Prescription Verification
               </li>
               <li className="flex items-center gap-1.5">
                 <span className="text-emerald-400">✓</span> 24x7 Emergency Help
@@ -120,11 +120,17 @@ export default function Footer() {
                 <svg className="w-4 h-4 text-red-400 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                 </svg>
-                <span>
-                  <strong>Healthbuddy Ayushman Medicals</strong><br />
-                  Near District Hospital, Civil Lines,<br />
-                  Basti, Uttar Pradesh — 272001
-                </span>
+                <a
+                  href="https://maps.app.goo.gl/vUvskKbaWEZyKX8bA?g_st=aw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition"
+                  title="Open Live Location on Google Maps"
+                >
+                  <strong>M/s Healthbuddy Ayushman Medicals</strong><br />
+                  Near Hanumangadhi, Jalkal Compound,<br />
+                  Gandhi Nagar, Basti, Uttar Pradesh — 272001
+                </a>
               </div>
 
               <div className="flex items-center gap-2.5">
@@ -150,11 +156,25 @@ export default function Footer() {
                 </a>
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <svg className="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <div className="flex items-start gap-2.5">
+                <svg className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <span>Subah 8:00 AM – Raat 10:00 PM (Everyday)</span>
+                <span>
+                  Timing - 10:30 morning to 9:30 evening<br />
+                  <span className="text-amber-300 font-semibold">Sunday closed</span>
+                </span>
+              </div>
+
+              <div className="pt-2 border-t border-blue-900/60 text-[11px] text-slate-400 space-y-1">
+                <div>
+                  <strong className="text-slate-200">DL No.:</strong>{' '}
+                  <span className="font-mono">RLF20UP2025006043, RLF21UP2025005997</span>
+                </div>
+                <div>
+                  <strong className="text-slate-200">GSTIN:</strong>{' '}
+                  <span className="font-mono">09DEFPB6606R4ZY</span>
+                </div>
               </div>
             </div>
           </div>

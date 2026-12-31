@@ -377,12 +377,22 @@ export default function AboutUs() {
           <div className="max-w-[640px] mx-auto bg-white rounded-2xl border-2 border-blue-200/90 shadow-md overflow-hidden group hover:shadow-lg transition-all">
             <div className="grid grid-cols-1 sm:grid-cols-12 items-stretch">
               {/* Doctor / Director Photo (dr3 (1).jpeg) */}
-              <div className="sm:col-span-5 bg-gradient-to-b from-blue-100 to-slate-100 aspect-[3/4] sm:aspect-auto sm:min-h-[280px] relative overflow-hidden flex items-center justify-center">
-                <img
-                  src={directorImg}
-                  alt="Wamiq Meraj - Director"
-                  className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                />
+              <div className="sm:col-span-5 bg-gradient-to-b from-blue-100 to-slate-100 flex flex-col">
+                <div className="aspect-[3/4] sm:aspect-auto sm:flex-1 sm:min-h-[240px] relative overflow-hidden flex items-center justify-center">
+                  <img
+                    src={directorImg}
+                    alt="Wamiq Meraj - Director & Pharmacist"
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="bg-gradient-to-r from-[#0356c5] to-[#02449e] text-white px-3.5 py-2.5 text-center border-t border-blue-300/30">
+                  <div className="text-[11px] sm:text-xs font-black uppercase tracking-wider">
+                    Pharmacist
+                  </div>
+                  <div className="text-[10px] sm:text-[11px] font-semibold text-blue-100 mt-0.5 font-mono">
+                    Registration No: 108140
+                  </div>
+                </div>
               </div>
 
               {/* Director Details */}
@@ -403,7 +413,7 @@ export default function AboutUs() {
                     Wamiq Meraj
                   </h3>
                   <div className="text-xs sm:text-[13px] font-bold text-[#0356c5] mt-0.5">
-                    Director · Healthbuddy Ayushman Medicals
+                    Director &amp; Pharmacist · Healthbuddy Ayushman Medicals
                   </div>
                 </div>
 
